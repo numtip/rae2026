@@ -1,4 +1,3 @@
-import React from "react";
 import { Users, BookOpen, Award, FlaskConical } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { useLanguage } from "@/context/LanguageContext";
@@ -22,7 +21,6 @@ export const KPISection = () => {
   return (
     <section className="section-padding bg-primary text-white">
       <div className="container-width">
-        {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-12">
           <p className="text-sm font-medium tracking-widest uppercase text-white/60 mb-3">
             {t.kpi.sectionLabel}
@@ -35,23 +33,24 @@ export const KPISection = () => {
           </p>
         </div>
 
-        {/* KPI Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-5 mb-10 lg:mb-12">
-          {t.kpi.items.map((kpi, i) => (
-            <Card key={kpi.title} className="bg-white/10 backdrop-blur-sm border-white/10 text-white">
-              <div className="p-4 lg:p-5 text-center">
-                <kpiIcons[i] className="h-5 w-5 mx-auto mb-3 text-accent" />
-                <p className="text-sm text-white/60 mb-1">{kpi.title}</p>
-                <p className="text-xl lg:text-2xl font-bold mb-2">{kpi.value}</p>
-                <span className="inline-block text-xs bg-accent/20 text-accent px-2 py-0.5 rounded-full">
-                  {kpi.change}
-                </span>
-              </div>
-            </Card>
-          ))}
+          {t.kpi.items.map((kpi, i) => {
+            const IconComponent = kpiIcons[i];
+            return (
+              <Card key={kpi.title} className="bg-white/10 backdrop-blur-sm border-white/10 text-white">
+                <div className="p-4 lg:p-5 text-center">
+                  <IconComponent className="h-5 w-5 mx-auto mb-3 text-accent" />
+                  <p className="text-sm text-white/60 mb-1">{kpi.title}</p>
+                  <p className="text-xl lg:text-2xl font-bold mb-2">{kpi.value}</p>
+                  <span className="inline-block text-xs bg-accent/20 text-accent px-2 py-0.5 rounded-full">
+                    {kpi.change}
+                  </span>
+                </div>
+              </Card>
+            );
+          })}
         </div>
 
-        {/* Chart */}
         <Card className="bg-white/10 backdrop-blur-sm border-white/10">
           <div className="p-5 lg:p-6">
             <h3 className="font-semibold mb-6 text-center text-sm sm:text-base">
