@@ -43,7 +43,6 @@ export const ResearchShowcaseSection = () => {
   return (
     <section id="research" className="section-padding bg-white">
       <div className="container-width">
-        {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-8">
           <div>
             <p className="section-label">{t.research.sectionLabel}</p>
@@ -103,7 +102,7 @@ export const ResearchShowcaseSection = () => {
                     {lang === 'th' ? research.summaryTh : research.summaryEn}
                   </p>
                 </div>
-                <div className="px-5 lg:px-6 py-4 bg-secondary/30 border-t border-border/50 flex justify-between items-center">
+                <div className="px-5 lg:px-6 py-4 bg-[hsl(152_15%_94%)] border-t border-border/50 flex justify-between items-center">
                   <span className="text-sm text-muted-foreground">{t.actions.viewDetails}</span>
                   <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
                 </div>

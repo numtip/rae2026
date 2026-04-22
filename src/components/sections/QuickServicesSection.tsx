@@ -8,7 +8,7 @@ export const QuickServicesSection = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="services" className="section-padding bg-secondary/40">
+    <section id="services" className="section-padding bg-tinted">
       <div className="container-width">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
@@ -23,7 +23,7 @@ export const QuickServicesSection = () => {
           </Button>
         </div>
 
-        {/* Service Cards */}
+        {/* Service Cards - White surfaces */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 lg:gap-4">
           {t.services.items.map((service, i) => {
             const Icon = icons[i];

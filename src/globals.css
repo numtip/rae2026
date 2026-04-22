@@ -6,8 +6,8 @@
 
 @layer base {
   :root {
-    /* Core Colors - Deep Maejo Green */
-    --background: 60 9% 99%;
+    /* Core Colors - Soft Off-White Background */
+    --background: 40 12% 98%;
     --foreground: 160 15% 15%;
     
     --card: 0 0% 100%;
@@ -21,8 +21,8 @@
     --primary-foreground: 0 0% 100%;
     --primary-hover: 152 50% 20%;
     
-    /* Secondary - Warm Off-White */
-    --secondary: 40 15% 96%;
+    /* Secondary - Light Green-Tinted (for alternating sections) */
+    --secondary: 152 15% 94%;
     --secondary-foreground: 160 15% 15%;
     
     /* Muted */
@@ -148,6 +148,23 @@
 
   .label-en {
     @apply text-xs text-muted-foreground;
+  }
+
+  /* Background Rhythm Classes */
+  .bg-soft {
+    @apply bg-background;
+  }
+
+  .bg-tinted {
+    background-color: hsl(152 15% 94%);
+  }
+
+  .bg-emphasis {
+    @apply bg-primary text-white;
+  }
+
+  .bg-deep {
+    background-color: hsl(160 20% 8%);
   }
 }
 

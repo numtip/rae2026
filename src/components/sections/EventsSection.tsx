@@ -46,9 +46,8 @@ export const EventsSection = () => {
   const { t, lang } = useLanguage();
 
   return (
-    <section id="events" className="section-padding bg-secondary/40">
+    <section id="events" className="section-padding bg-tinted">
       <div className="container-width">
-        {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
           <div>
             <p className="section-label">{t.events.sectionLabel}</p>
@@ -62,7 +61,7 @@ export const EventsSection = () => {
         </div>
 
         <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
-          {/* Mini Calendar */}
+          {/* Mini Calendar - White surface */}
           <Card className="card-surface order-2 lg:order-1">
             <div className="p-5 lg:p-6">
               <h3 className="font-semibold mb-4 text-base lg:text-lg">
@@ -96,7 +95,7 @@ export const EventsSection = () => {
             {eventsData.map((event, index) => (
               <Card key={index} className="card-surface overflow-hidden group">
                 <div className="p-4 sm:p-5 flex gap-4 sm:gap-5">
-                  <div className="w-16 sm:w-18 flex-shrink-0 bg-secondary rounded-lg py-2.5 text-center">
+                  <div className="w-16 sm:w-18 flex-shrink-0 bg-[hsl(152_15%_94%)] rounded-lg py-2.5 text-center">
                     <p className="font-bold text-lg text-primary leading-tight">{event.date}</p>
                     <p className="text-xs text-muted-foreground">{t.months[event.month]}</p>
                   </div>

@@ -19,7 +19,7 @@ export const KPISection = () => {
   const maxValue = Math.max(...chartData.map((d) => d.value));
 
   return (
-    <section className="section-padding bg-primary text-white">
+    <section className="section-padding bg-emphasis">
       <div className="container-width">
         <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-12">
           <p className="text-sm font-medium tracking-widest uppercase text-white/60 mb-3">
@@ -39,10 +39,10 @@ export const KPISection = () => {
             return (
               <Card key={kpi.title} className="bg-white/10 backdrop-blur-sm border-white/10 text-white">
                 <div className="p-4 lg:p-5 text-center">
-                  <IconComponent className="h-5 w-5 mx-auto mb-3 text-accent" />
+                  <IconComponent className="h-5 w-5 mx-auto mb-3 text-[hsl(45_92%_55%)]" />
                   <p className="text-sm text-white/60 mb-1">{kpi.title}</p>
                   <p className="text-xl lg:text-2xl font-bold mb-2">{kpi.value}</p>
-                  <span className="inline-block text-xs bg-accent/20 text-accent px-2 py-0.5 rounded-full">
+                  <span className="inline-block text-xs bg-[hsl(45_92%_55%)]/20 text-[hsl(45_92%_55%)] px-2 py-0.5 rounded-full">
                     {kpi.change}
                   </span>
                 </div>
@@ -60,7 +60,7 @@ export const KPISection = () => {
               {chartData.map((bar) => (
                 <div key={bar.label} className="flex-1 flex flex-col items-center gap-2">
                   <div
-                    className="w-full bg-accent/40 rounded-t hover:bg-accent transition-colors"
+                    className="w-full bg-[hsl(45_92%_55%)]/40 rounded-t hover:bg-[hsl(45_92%_55%)] transition-colors"
                     style={{ height: `${(bar.value / maxValue) * 100}%` }}
                   />
                   <span className="text-xs text-white/60">{bar.label}</span>

@@ -8,7 +8,7 @@ export const MissionSection = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="about" className="section-padding bg-secondary/40">
+    <section id="about" className="section-padding bg-soft">
       <div className="container-width">
         <div className="max-w-2xl mb-10 lg:mb-12">
           <p className="section-label">{t.mission.sectionLabel}</p>

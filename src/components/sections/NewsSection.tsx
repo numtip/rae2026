@@ -75,7 +75,7 @@ export const NewsSection = () => {
           {/* Featured Article */}
           {newsData.filter(n => n.featured).map((item) => (
             <Card key={item.titleTh} className="card-surface overflow-hidden group lg:row-span-2">
-              <div className="aspect-video lg:aspect-auto lg:h-40 bg-gradient-to-br from-primary/5 to-accent/10 flex items-center justify-center">
+              <div className="aspect-video lg:aspect-auto lg:h-40 bg-gradient-to-br from-[hsl(152_15%_94%)] to-[hsl(152_45%_25%)]/10 flex items-center justify-center">
                 <span className="text-4xl opacity-30">📋</span>
               </div>
               <div className="p-5 lg:p-6">
@@ -112,7 +112,7 @@ export const NewsSection = () => {
             {newsData.filter(n => !n.featured).map((item) => (
               <Card key={item.titleTh} className="card-surface overflow-hidden group">
                 <div className="flex">
-                  <div className="w-20 sm:w-28 bg-gradient-to-br from-primary/5 to-secondary flex items-center justify-center flex-shrink-0 py-5">
+                  <div className="w-20 sm:w-28 bg-[hsl(152_15%_94%)] flex items-center justify-center flex-shrink-0 py-5">
                     <span className="text-xl opacity-40">📄</span>
                   </div>
                   <div className="p-4 flex-1 min-w-0">
