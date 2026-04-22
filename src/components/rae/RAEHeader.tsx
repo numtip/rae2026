@@ -3,10 +3,11 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { RAELanguageSwitcher } from "./RAELanguageSwitcher";
+import { RAELogo } from "./RAELogo";
 
 interface RAEHeaderProps {
   lang: 'th' | 'en';
-  setLang: (lang: 'th' | 'en') => void;
   content: {
     nav: Record<string, string>;
     subtitle: string;
@@ -14,7 +15,7 @@ interface RAEHeaderProps {
   };
 }
 
-export function RAEHeader({ lang, setLang, content }: RAEHeaderProps) {
+export function RAEHeader({ lang, content }: RAEHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -22,15 +23,7 @@ export function RAEHeader({ lang, setLang, content }: RAEHeaderProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
-              <span className="text-white font-bold text-lg">M</span>
-            </div>
-            <div>
-              <span className="font-semibold text-sm block text-foreground">ระบบ RAE</span>
-              <span className="text-xs text-muted-foreground">{content.subtitle}</span>
-            </div>
-          </div>
+          <RAELogo size="md" subtitle={content.subtitle} />
 
           {/* Navigation - Desktop */}
           <nav className="hidden lg:flex items-center gap-1">
@@ -47,30 +40,7 @@ export function RAEHeader({ lang, setLang, content }: RAEHeaderProps) {
 
           {/* Actions */}
           <div className="flex items-center gap-2">
-            <div className="flex items-center border border-border rounded-md overflow-hidden">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setLang('th')}
-                className={cn(
-                  "rounded-none px-3",
-                  lang === 'th' ? "bg-primary text-white hover:bg-primary/90" : "text-muted-foreground hover:bg-secondary"
-                )}
-              >
-                TH
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setLang('en')}
-                className={cn(
-                  "rounded-none px-3",
-                  lang === 'en' ? "bg-primary text-white hover:bg-primary/90" : "text-muted-foreground hover:bg-secondary"
-                )}
-              >
-                EN
-              </Button>
-            </div>
+            <RAELanguageSwitcher lang={lang} setLang={() => {}} />
             <Button size="sm" className="bg-primary hover:bg-primary/90">
               {content.login}
             </Button>

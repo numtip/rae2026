@@ -12,20 +12,20 @@ import {
   RAEFooter
 } from "@/components/rae";
 import { raeContent, type RAELanguage } from "@/content/rae-translations";
+import { RAELanguageProvider, useRAELanguage } from "@/context/RAELanguageContext";
 
-export default function RAEIndex() {
-  const [lang, setLang] = useState<RAELanguage>('th');
-  const content = raeContent[lang];
+// Inner component that uses the language context
+function RAEIndexContent() {
+  const { lang, t } = useRAELanguage();
 
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
       <RAEHeader 
-        lang={lang} 
-        setLang={setLang}
+        lang={lang}
         content={{
-          nav: content.nav,
-          subtitle: content.subtitle,
+          nav: t.nav,
+          subtitle: t.subtitle,
           login: lang === 'th' ? 'เข้าสู่ระบบ' : 'Sign In'
         }}
       />
@@ -35,40 +35,40 @@ export default function RAEIndex() {
         <RAEHeroSection 
           lang={lang}
           content={{
-            tagline: content.tagline,
-            hero: content.hero,
-            stats: content.stats,
+            tagline: t.tagline,
+            hero: t.hero,
+            stats: t.stats,
             actions: {
               accessSystem: lang === 'th' ? 'เข้าใช้งานระบบ' : 'Access System',
               userManual: lang === 'th' ? 'คู่มือการใช้งาน' : 'User Manual'
             }
           }}
           stats={{
-            projects: content.stats.projects,
-            publications: content.stats.publications,
-            researchers: content.stats.researchers,
-            budget: content.stats.budget
+            projects: t.stats.projects,
+            publications: t.stats.publications,
+            researchers: t.stats.researchers,
+            budget: t.stats.budget
           }}
         />
 
         <RAEAboutSection 
           lang={lang}
-          content={content.about}
+          content={t.about}
         />
 
         <RAEServicesSection 
           lang={lang}
-          content={content.services}
+          content={t.services}
         />
 
         <RAEWorkflowSection 
-          content={content.workflow}
+          content={t.workflow}
         />
 
         <RAENewsSection 
           lang={lang}
           content={{
-            ...content.news,
+            ...t.news,
             viewAll: lang === 'th' ? 'ดูทั้งหมด' : 'View All',
             readMore: lang === 'th' ? 'อ่านเพิ่มเติม' : 'Read more'
           }}
@@ -77,7 +77,7 @@ export default function RAEIndex() {
         <RAEContactSection 
           lang={lang}
           content={{
-            ...content.contact,
+            ...t.contact,
             relatedLinks: lang === 'th' ? 'ลิงก์ที่เกี่ยวข้อง' : 'Related Links'
           }}
           links={{
@@ -93,11 +93,20 @@ export default function RAEIndex() {
       <RAEFooter 
         lang={lang}
         content={{
-          copyright: content.footer.copyright,
+          copyright: t.footer.copyright,
           privacy: lang === 'th' ? 'นโยบายความเป็นส่วนตัว' : 'Privacy Policy',
           terms: lang === 'th' ? 'ข้อกำหนดการใช้งาน' : 'Terms of Use'
         }}
       />
     </div>
+  );
+}
+
+// Main export with provider wrapper
+export default function RAEIndex() {
+  return (
+    <RAELanguageProvider>
+      <RAEIndexContent />
+    </RAELanguageProvider>
   );
 }
