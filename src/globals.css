@@ -67,15 +67,15 @@
   }
   
   .heading-display {
-    @apply font-display font-bold tracking-tight leading-tight;
+    @apply font-bold tracking-tight leading-tight;
   }
   
   .heading-section {
-    @apply font-display font-semibold tracking-tight;
+    @apply font-semibold tracking-tight;
   }
   
   .text-body {
-    @apply font-body leading-relaxed;
+    @apply leading-relaxed;
   }
 }
 
