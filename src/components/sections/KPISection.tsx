@@ -1,3 +1,4 @@
+import React from "react";
 import { Users, BookOpen, Award, FlaskConical } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { useLanguage } from "@/context/LanguageContext";
@@ -5,13 +6,13 @@ import { useLanguage } from "@/context/LanguageContext";
 const kpiIcons = [Users, BookOpen, Award, FlaskConical];
 
 const chartData = [
-  { label: "2556", labelEn: "2013", value: 120 },
-  { label: "2558", labelEn: "2015", value: 180 },
-  { label: "2560", labelEn: "2017", value: 245 },
-  { label: "2562", labelEn: "2019", value: 320 },
-  { label: "2564", labelEn: "2021", value: 380 },
-  { label: "2566", labelEn: "2023", value: 450 },
-  { label: "2568", labelEn: "2025", value: 476 },
+  { label: "2556", value: 120 },
+  { label: "2558", value: 180 },
+  { label: "2560", value: 245 },
+  { label: "2562", value: 320 },
+  { label: "2564", value: 380 },
+  { label: "2566", value: 450 },
+  { label: "2568", value: 476 },
 ];
 
 export const KPISection = () => {
@@ -39,7 +40,7 @@ export const KPISection = () => {
           {t.kpi.items.map((kpi, i) => (
             <Card key={kpi.title} className="bg-white/10 backdrop-blur-sm border-white/10 text-white">
               <div className="p-4 lg:p-5 text-center">
-                {React.createElement(kpiIcons[i], { className: "h-5 w-5 mx-auto mb-3 text-accent" })}
+                <kpiIcons[i] className="h-5 w-5 mx-auto mb-3 text-accent" />
                 <p className="text-sm text-white/60 mb-1">{kpi.title}</p>
                 <p className="text-xl lg:text-2xl font-bold mb-2">{kpi.value}</p>
                 <span className="inline-block text-xs bg-accent/20 text-accent px-2 py-0.5 rounded-full">

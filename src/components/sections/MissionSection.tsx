@@ -1,3 +1,4 @@
+import React from "react";
 import { Target, Lightbulb, Globe, Award } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { useLanguage } from "@/context/LanguageContext";
@@ -5,7 +6,7 @@ import { useLanguage } from "@/context/LanguageContext";
 const icons = [Target, Lightbulb, Globe, Award];
 
 export const MissionSection = () => {
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
 
   return (
     <section id="about" className="section-padding bg-secondary/40">
@@ -26,7 +27,7 @@ export const MissionSection = () => {
           {t.mission.items.map((item, i) => (
             <Card key={i} className="card-surface p-5 lg:p-6 group hover:shadow-md transition-shadow">
               <div className="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-all duration-300">
-                {React.createElement(icons[i], { className: "h-5 w-5 text-primary group-hover:text-white" })}
+                <icons[i] className="h-5 w-5 text-primary group-hover:text-white" />
               </div>
               <h3 className="font-semibold text-base mb-2">{item.title}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
