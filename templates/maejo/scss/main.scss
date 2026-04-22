@@ -1,0 +1,14 @@
+/* Maejo Template - Main SCSS Entry Point */
+/* This file imports all SCSS modules */
+
+/* Import variables and mixins first */
+@import 'variables';
+
+/* Import components */
+@import 'components';
+
+/* Import responsive utilities */
+@import 'responsive';
+
+/* Import utility classes */
+@import 'utilities';

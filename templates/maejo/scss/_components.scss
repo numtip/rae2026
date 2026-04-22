@@ -1,0 +1,250 @@
+/* Maejo Template - Component Styles */
+/* Reusable component classes */
+
+@import 'variables';
+
+/* ===== BUTTONS ===== */
+.btn {
+    display: inline-block;
+    padding: $spacing-md $spacing-lg;
+    border-radius: $radius-lg;
+    font-weight: $font-weight-semibold;
+    transition: all $transition-base $easing-ease-in-out;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    
+    &:focus {
+        outline: 2px solid $primary;
+        outline-offset: 2px;
+    }
+}
+
+.btn-primary {
+    background-color: $primary;
+    color: $bg-white;
+    
+    &:hover {
+        background-color: $primary-dark;
+    }
+    
+    &:active {
+        transform: scale(0.98);
+    }
+}
+
+.btn-accent {
+    background-color: $accent;
+    color: $primary;
+    
+    &:hover {
+        background-color: $accent-dark;
+    }
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: $primary;
+    border: 2px solid $primary;
+    
+    &:hover {
+        background-color: $primary;
+        color: $bg-white;
+    }
+}
+
+/* ===== CARDS ===== */
+.card {
+    background-color: $bg-white;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-md;
+    transition: all $transition-base $easing-ease-in-out;
+    overflow: hidden;
+    
+    &:hover {
+        box-shadow: $shadow-lg;
+        transform: translateY(-4px);
+    }
+}
+
+.card-header {
+    padding: $spacing-lg;
+    background-color: $bg-gray-50;
+    border-bottom: 1px solid $border-color;
+}
+
+.card-body {
+    padding: $spacing-lg;
+}
+
+.card-footer {
+    padding: $spacing-lg;
+    background-color: $bg-gray-50;
+    border-top: 1px solid $border-color;
+}
+
+/* ===== BADGES ===== */
+.badge {
+    display: inline-block;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $radius-full;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    background-color: $bg-gray-100;
+    color: $text-primary;
+}
+
+.badge-primary {
+    background-color: $primary;
+    color: $bg-white;
+}
+
+.badge-accent {
+    background-color: $accent;
+    color: $primary;
+}
+
+.badge-success {
+    background-color: $success;
+    color: $bg-white;
+}
+
+/* ===== ALERTS ===== */
+.alert {
+    padding: $spacing-lg;
+    border-radius: $radius-lg;
+    margin-bottom: $spacing-lg;
+}
+
+.alert-info {
+    background-color: lighten($info, 40%);
+    color: darken($info, 20%);
+    border: 1px solid $info;
+}
+
+.alert-success {
+    background-color: lighten($success, 40%);
+    color: darken($success, 20%);
+    border: 1px solid $success;
+}
+
+.alert-warning {
+    background-color: lighten($warning, 40%);
+    color: darken($warning, 20%);
+    border: 1px solid $warning;
+}
+
+.alert-danger {
+    background-color: lighten($danger, 40%);
+    color: darken($danger, 20%);
+    border: 1px solid $danger;
+}
+
+/* ===== FORMS ===== */
+.form-group {
+    margin-bottom: $spacing-lg;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: $spacing-sm;
+    font-weight: $font-weight-medium;
+    color: $text-primary;
+}
+
+.form-control {
+    width: 100%;
+    padding: $spacing-md;
+    border: 1px solid $border-color;
+    border-radius: $radius-lg;
+    font-family: $font-sans;
+    font-size: $font-size-base;
+    transition: all $transition-base $easing-ease-in-out;
+    
+    &:focus {
+        outline: none;
+        border-color: $primary;
+        box-shadow: 0 0 0 3px rgba(27, 77, 43, 0.1);
+    }
+}
+
+.form-control:disabled {
+    background-color: $bg-gray-100;
+    cursor: not-allowed;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: $font-heading;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-tight;
+    color: $primary;
+}
+
+h1 { font-size: $font-size-4xl; }
+h2 { font-size: $font-size-3xl; }
+h3 { font-size: $font-size-2xl; }
+h4 { font-size: $font-size-xl; }
+h5 { font-size: $font-size-lg; }
+h6 { font-size: $font-size-base; }
+
+p {
+    line-height: $line-height-normal;
+    color: $text-primary;
+}
+
+a {
+    color: $primary;
+    text-decoration: none;
+    transition: all $transition-base $easing-ease-in-out;
+    
+    &:hover {
+        color: $accent;
+    }
+    
+    &:focus {
+        outline: 2px solid $primary;
+        outline-offset: 2px;
+    }
+}
+
+/* ===== LISTS ===== */
+ul, ol {
+    margin: $spacing-lg 0;
+    padding-left: $spacing-xl;
+}
+
+li {
+    margin-bottom: $spacing-sm;
+}
+
+/* ===== BLOCKQUOTE ===== */
+blockquote {
+    border-left: 4px solid $primary;
+    padding: $spacing-md $spacing-lg;
+    margin: $spacing-lg 0;
+    background-color: $bg-light;
+    font-style: italic;
+    color: $text-secondary;
+}
+
+/* ===== CODE ===== */
+code {
+    background-color: $bg-gray-100;
+    padding: 2px 6px;
+    border-radius: $radius-sm;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+}
+
+pre {
+    background-color: $bg-gray-100;
+    padding: $spacing-lg;
+    border-radius: $radius-lg;
+    overflow-x: auto;
+    
+    code {
+        background-color: transparent;
+        padding: 0;
+    }
+}

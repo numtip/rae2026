@@ -1,0 +1,214 @@
+/* Maejo Template - Responsive Utilities */
+/* Media queries and responsive design patterns */
+
+@import 'variables';
+
+/* ===== MEDIA QUERY MIXINS ===== */
+@mixin sm {
+    @media (min-width: #{$bp-sm}) {
+        @content;
+    }
+}
+
+@mixin md {
+    @media (min-width: #{$bp-md}) {
+        @content;
+    }
+}
+
+@mixin lg {
+    @media (min-width: #{$bp-lg}) {
+        @content;
+    }
+}
+
+@mixin xl {
+    @media (min-width: #{$bp-xl}) {
+        @content;
+    }
+}
+
+@mixin 2xl {
+    @media (min-width: #{$bp-2xl}) {
+        @content;
+    }
+}
+
+/* ===== RESPONSIVE CONTAINER ===== */
+.container-width {
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: $spacing-md;
+    padding-right: $spacing-md;
+    width: 100%;
+    max-width: 100%;
+    
+    @include sm {
+        max-width: $bp-sm - $spacing-md;
+    }
+    
+    @include md {
+        max-width: $bp-md - $spacing-md;
+    }
+    
+    @include lg {
+        max-width: $bp-lg - $spacing-md;
+    }
+    
+    @include xl {
+        max-width: $bp-xl - $spacing-md;
+    }
+    
+    @include 2xl {
+        max-width: $bp-2xl - $spacing-md;
+    }
+}
+
+/* ===== RESPONSIVE GRID ===== */
+.grid-responsive {
+    display: grid;
+    gap: $spacing-md;
+    
+    @include sm {
+        grid-template-columns: repeat(2, 1fr);
+        gap: $spacing-lg;
+    }
+    
+    @include md {
+        grid-template-columns: repeat(3, 1fr);
+        gap: $spacing-lg;
+    }
+    
+    @include lg {
+        grid-template-columns: repeat(4, 1fr);
+        gap: $spacing-xl;
+    }
+}
+
+/* ===== RESPONSIVE TYPOGRAPHY ===== */
+h1 {
+    font-size: $font-size-2xl;
+    
+    @include sm {
+        font-size: $font-size-3xl;
+    }
+    
+    @include lg {
+        font-size: $font-size-4xl;
+    }
+}
+
+h2 {
+    font-size: $font-size-xl;
+    
+    @include sm {
+        font-size: $font-size-2xl;
+    }
+    
+    @include lg {
+        font-size: $font-size-3xl;
+    }
+}
+
+h3 {
+    font-size: $font-size-lg;
+    
+    @include sm {
+        font-size: $font-size-xl;
+    }
+    
+    @include lg {
+        font-size: $font-size-2xl;
+    }
+}
+
+/* ===== RESPONSIVE PADDING ===== */
+.section-padding {
+    padding: $spacing-xl $spacing-md;
+    
+    @include sm {
+        padding: $spacing-2xl $spacing-lg;
+    }
+    
+    @include lg {
+        padding: $spacing-3xl $spacing-xl;
+    }
+}
+
+/* ===== RESPONSIVE FLEX ===== */
+.flex-responsive {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+    
+    @include md {
+        flex-direction: row;
+        gap: $spacing-xl;
+    }
+}
+
+/* ===== HIDE/SHOW UTILITIES ===== */
+.hidden-mobile {
+    display: none;
+    
+    @include md {
+        display: block;
+    }
+}
+
+.hidden-tablet {
+    display: block;
+    
+    @include md {
+        display: none;
+    }
+    
+    @include lg {
+        display: block;
+    }
+}
+
+.hidden-desktop {
+    @include lg {
+        display: none;
+    }
+}
+
+.visible-mobile {
+    @include md {
+        display: none;
+    }
+}
+
+/* ===== RESPONSIVE IMAGES ===== */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.responsive-img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    body {
+        font-size: 12pt;
+        line-height: 1.5;
+    }
+    
+    a {
+        color: #000;
+    }
+    
+    img {
+        max-width: 100%;
+    }
+}

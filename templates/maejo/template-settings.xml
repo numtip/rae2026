@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <fields name="params">
+        <fieldset name="basic" label="COM_TEMPLATES_BASIC_SETTINGS">
+            <field 
+                name="logo_type" 
+                type="list" 
+                default="text" 
+                label="Logo Type"
+                description="Select the type of logo to display">
+                <option value="text">Text "M"</option>
+                <option value="image">Image Logo</option>
+            </field>
+            
+            <field 
+                name="logo_image" 
+                type="media" 
+                label="Logo Image"
+                description="Upload a custom logo (PNG, SVG, or JPG recommended)">
+            </field>
+        </fieldset>
+        
+        <fieldset name="colors" label="Color Scheme">
+            <field 
+                name="primary_color" 
+                type="color" 
+                default="#1b4d2b" 
+                label="Primary Color"
+                description="Deep green color for main elements">
+            </field>
+            
+            <field 
+                name="accent_color" 
+                type="color" 
+                default="#f5b500" 
+                label="Accent Color"
+                description="Gold/yellow color for highlights">
+            </field>
+            
+            <field 
+                name="bg_color" 
+                type="color" 
+                default="#faf9f7" 
+                label="Background Color"
+                description="Light background color for sections">
+            </field>
+            
+            <field 
+                name="text_color" 
+                type="color" 
+                default="#2d3748" 
+                label="Text Color"
+                description="Primary text color">
+            </field>
+        </fieldset>
+        
+        <fieldset name="typography" label="Typography Settings">
+            <field 
+                name="font_heading" 
+                type="list" 
+                default="plus-jakarta-sans" 
+                label="Heading Font"
+                description="Font family for headings (h1-h6)">
+                <option value="plus-jakarta-sans">Plus Jakarta Sans (Bold)</option>
+                <option value="ibm-plex-sans-thai">IBM Plex Sans Thai (Bold)</option>
+            </field>
+            
+            <field 
+                name="font_body" 
+                type="list" 
+                default="ibm-plex-sans-thai" 
+                label="Body Font"
+                description="Font family for body text">
+                <option value="ibm-plex-sans-thai">IBM Plex Sans Thai</option>
+                <option value="plus-jakarta-sans">Plus Jakarta Sans</option>
+            </field>
+            
+            <field 
+                name="font_size_base" 
+                type="number" 
+                default="16" 
+                min="12" 
+                max="20"
+                label="Base Font Size (px)"
+                description="Base font size in pixels">
+            </field>
+            
+            <field 
+                name="line_height" 
+                type="list" 
+                default="1.6" 
+                label="Line Height"
+                description="Line height for body text">
+                <option value="1.4">1.4 (Compact)</option>
+                <option value="1.6">1.6 (Normal)</option>
+                <option value="1.8">1.8 (Relaxed)</option>
+            </field>
+        </fieldset>
+        
+        <fieldset name="responsive" label="Responsive &amp; Layout">
+            <field 
+                name="show_breadcrumbs" 
+                type="radio" 
+                default="1" 
+                label="Show Breadcrumbs"
+                description="Display breadcrumb navigation">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </field>
+            
+            <field 
+                name="show_page_title" 
+                type="radio" 
+                default="1" 
+                label="Show Page Title"
+                description="Display page title heading">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </field>
+            
+            <field 
+                name="container_max_width" 
+                type="list" 
+                default="1280" 
+                label="Container Max Width"
+                description="Maximum width of main container">
+                <option value="1024">1024px</option>
+                <option value="1152">1152px</option>
+                <option value="1280">1280px</option>
+                <option value="1536">1536px</option>
+            </field>
+            
+            <field 
+                name="sticky_header" 
+                type="radio" 
+                default="1" 
+                label="Sticky Header"
+                description="Keep header sticky when scrolling">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </field>
+        </fieldset>
+        
+        <fieldset name="social" label="Social Links">
+            <field 
+                name="social_facebook" 
+                type="url" 
+                label="Facebook URL"
+                description="Link to Facebook page">
+            </field>
+            
+            <field 
+                name="social_twitter" 
+                type="url" 
+                label="Twitter URL"
+                description="Link to Twitter/X profile">
+            </field>
+            
+            <field 
+                name="social_instagram" 
+                type="url" 
+                label="Instagram URL"
+                description="Link to Instagram profile">
+            </field>
+            
+            <field 
+                name="social_linkedin" 
+                type="url" 
+                label="LinkedIn URL"
+                description="Link to LinkedIn profile">
+            </field>
+            
+            <field 
+                name="social_youtube" 
+                type="url" 
+                label="YouTube URL"
+                description="Link to YouTube channel">
+            </field>
+        </fieldset>
+        
+        <fieldset name="footer" label="Footer Settings">
+            <field 
+                name="show_footer_brand" 
+                type="radio" 
+                default="1" 
+                label="Show Footer Brand Section"
+                description="Display brand information in footer">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </field>
+            
+            <field 
+                name="footer_copyright_text" 
+                type="textarea" 
+                rows="2"
+                label="Copyright Text"
+                description="Copyright notice displayed in footer">
+            </field>
+            
+            <field 
+                name="show_to_top_button" 
+                type="radio" 
+                default="1" 
+                label="Show 'To Top' Button"
+                description="Display button to scroll to top">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </field>
+        </fieldset>
+        
+        <fieldset name="advanced" label="Advanced Settings">
+            <field 
+                name="enable_animations" 
+                type="radio" 
+                default="1" 
+                label="Enable Animations"
+                description="Enable CSS animations and transitions">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </field>
+            
+            <field 
+                name="minify_css" 
+                type="radio" 
+                default="0" 
+                label="Minify CSS"
+                description="Load minified CSS files (requires compilation)">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </field>
+            
+            <field 
+                name="enable_debug_mode" 
+                type="radio" 
+                default="0" 
+                label="Debug Mode"
+                description="Enable debug mode for development">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </field>
+        </fieldset>
+    </fields>
+</config>
