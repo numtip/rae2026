@@ -78,19 +78,19 @@ export const HeroSection = () => {
           <div className="lg:col-span-5">
             <div className="grid grid-cols-2 gap-3 lg:gap-4">
               <div className="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl p-4 lg:p-5 text-center">
-                <p className="text-2xl lg:text-3xl font-bold text-white mb-0.5">80+</p>
+                <p className="text-2xl lg:text-3xl font-bold text-white mb-0.5">87</p>
                 <p className="text-xs sm:text-sm text-white/60">{t.stats.years}</p>
               </div>
               <div className="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl p-4 lg:p-5 text-center">
-                <p className="text-2xl lg:text-3xl font-bold text-[hsl(45_92%_55%)] mb-0.5">15K+</p>
+                <p className="text-2xl lg:text-3xl font-bold text-[hsl(45_92%_55%)] mb-0.5">18.5K+</p>
                 <p className="text-xs sm:text-sm text-white/60">{t.stats.students}</p>
               </div>
               <div className="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl p-4 lg:p-5 text-center">
-                <p className="text-2xl lg:text-3xl font-bold text-white mb-0.5">86</p>
+                <p className="text-2xl lg:text-3xl font-bold text-white mb-0.5">96</p>
                 <p className="text-xs sm:text-sm text-white/60">{t.stats.programs}</p>
               </div>
               <div className="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl p-4 lg:p-5 text-center">
-                <p className="text-2xl lg:text-3xl font-bold text-white mb-0.5">500+</p>
+                <p className="text-2xl lg:text-3xl font-bold text-white mb-0.5">785+</p>
                 <p className="text-xs sm:text-sm text-white/60">{t.stats.projects}</p>
               </div>
             </div>
