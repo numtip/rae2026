@@ -1,52 +1,48 @@
 import { Users, BookOpen, Award, FlaskConical } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+import { useLanguage } from "@/context/LanguageContext";
 
-const kpis = [
-  { icon: Users, title: "นักศึกษา", value: "15,234", change: "+12%", color: "text-primary" },
-  { icon: BookOpen, title: "หลักสูตร", value: "86", change: "+5", color: "text-primary" },
-  { icon: Award, title: "บัณฑิต", value: "42,500+", change: "+2,100", color: "text-primary" },
-  { icon: FlaskConical, title: "ผลงานวิจัย", value: "476", change: "+34", color: "text-primary" },
-];
+const kpiIcons = [Users, BookOpen, Award, FlaskConical];
 
-const barData = [
-  { label: "2556", value: 120 },
-  { label: "2558", value: 180 },
-  { label: "2560", value: 245 },
-  { label: "2562", value: 320 },
-  { label: "2564", value: 380 },
-  { label: "2566", value: 450 },
-  { label: "2568", value: 476 },
+const chartData = [
+  { label: "2556", labelEn: "2013", value: 120 },
+  { label: "2558", labelEn: "2015", value: 180 },
+  { label: "2560", labelEn: "2017", value: 245 },
+  { label: "2562", labelEn: "2019", value: 320 },
+  { label: "2564", labelEn: "2021", value: 380 },
+  { label: "2566", labelEn: "2023", value: 450 },
+  { label: "2568", labelEn: "2025", value: 476 },
 ];
 
 export const KPISection = () => {
-  const maxValue = Math.max(...barData.map((d) => d.value));
+  const { t } = useLanguage();
+  const maxValue = Math.max(...chartData.map((d) => d.value));
 
   return (
     <section className="section-padding bg-primary text-white">
       <div className="container-width">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-12">
           <p className="text-sm font-medium tracking-widest uppercase text-white/60 mb-3">
-            สถิติและผลการดำเนินงาน
+            {t.kpi.sectionLabel}
           </p>
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-4">
-            ตัวชี้วัดความเป็นเลิศ
+          <h2 className="text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight mb-4">
+            {t.kpi.title}
           </h2>
-          <p className="text-white/70">
-            สถิติที่สะท้อนความสำเร็จและความเป็นเลิศของมหาวิทยาลัยแม่โจ้
+          <p className="text-white/70 text-sm sm:text-base">
+            {t.kpi.subtitle}
           </p>
         </div>
 
         {/* KPI Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12">
-          {kpis.map((kpi) => (
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-5 mb-10 lg:mb-12">
+          {t.kpi.items.map((kpi, i) => (
             <Card key={kpi.title} className="bg-white/10 backdrop-blur-sm border-white/10 text-white">
-              <div className="p-5 sm:p-6 text-center">
-                <kpi.icon className={cn("h-6 w-6 mx-auto mb-4 text-accent")} />
-                <p className="text-sm text-white/60 mb-2">{kpi.title}</p>
-                <p className="text-2xl sm:text-3xl font-bold mb-2">{kpi.value}</p>
-                <span className="inline-block text-xs bg-accent/20 text-accent px-2 py-1 rounded-full">
+              <div className="p-4 lg:p-5 text-center">
+                {React.createElement(kpiIcons[i], { className: "h-5 w-5 mx-auto mb-3 text-accent" })}
+                <p className="text-sm text-white/60 mb-1">{kpi.title}</p>
+                <p className="text-xl lg:text-2xl font-bold mb-2">{kpi.value}</p>
+                <span className="inline-block text-xs bg-accent/20 text-accent px-2 py-0.5 rounded-full">
                   {kpi.change}
                 </span>
               </div>
@@ -56,13 +52,15 @@ export const KPISection = () => {
 
         {/* Chart */}
         <Card className="bg-white/10 backdrop-blur-sm border-white/10">
-          <div className="p-6">
-            <h3 className="font-semibold mb-6 text-center">จำนวนผลงานวิจัยต่อปี</h3>
-            <div className="flex items-end gap-3 sm:gap-5 h-32 sm:h-40">
-              {barData.map((bar) => (
+          <div className="p-5 lg:p-6">
+            <h3 className="font-semibold mb-6 text-center text-sm sm:text-base">
+              {t.kpi.chartTitle}
+            </h3>
+            <div className="flex items-end gap-2 sm:gap-3 lg:gap-4 h-28 sm:h-36 lg:h-40">
+              {chartData.map((bar) => (
                 <div key={bar.label} className="flex-1 flex flex-col items-center gap-2">
                   <div
-                    className="w-full bg-accent/40 rounded-t-lg hover:bg-accent transition-colors"
+                    className="w-full bg-accent/40 rounded-t hover:bg-accent transition-colors"
                     style={{ height: `${(bar.value / maxValue) * 100}%` }}
                   />
                   <span className="text-xs text-white/60">{bar.label}</span>
